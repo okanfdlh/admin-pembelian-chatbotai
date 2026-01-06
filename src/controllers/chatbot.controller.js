@@ -12,26 +12,19 @@ const chatWithAI = async (req, res) => {
   const { message } = req.body;
 
   try {
-    const completion = await openai.chat.completions.create({
-      model: "gpt-3.5-turbo",
-      messages: [
-        {
-          role: "system",
-          content: "Kamu adalah asisten admin toko.",
-        },
-        {
-          role: "user",
-          content: message,
-        },
-      ],
+    const response = await openai.responses.create({
+      model: "gpt-4.1-mini",
+      input: `Kamu adalah asisten admin toko.\nUser: ${message}`,
     });
 
-    const reply = completion.choices[0].message.content;
+    const reply = response.output_text;
 
     res.render("chatbot", { reply });
   } catch (error) {
-    console.error(error);
-    res.render("chatbot", { reply: "Terjadi kesalahan pada AI." });
+    console.error("OpenAI Error:", error);
+    res.render("chatbot", {
+      reply: "Terjadi kesalahan saat menghubungi AI.",
+    });
   }
 };
 
