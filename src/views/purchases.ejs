@@ -1,0 +1,35 @@
+<%- include('layout') %>
+
+<h1 class="text-xl font-bold mb-4">Data Pembelian</h1>
+
+<table class="w-full bg-white shadow rounded">
+  <tr class="bg-gray-200">
+    <th class="p-2">Produk</th>
+    <th>Qty</th>
+    <th>Status</th>
+    <th>Aksi</th>
+  </tr>
+
+  <% purchases.forEach(p => { %>
+    <tr class="border-t">
+      <td class="p-2"><%= p.product.name %></td>
+      <td><%= p.quantity %></td>
+      <td>
+        <span class="<%= p.status === 'ACTIVE' ? 'text-green-600' : 'text-red-600' %>">
+          <%= p.status %>
+        </span>
+      </td>
+      <td>
+        <% if (p.status === "ACTIVE") { %>
+          <form action="/purchases/<%= p.id %>/cancel" method="POST">
+            <button class="bg-red-600 text-white px-3 rounded">
+              Cancel
+            </button>
+          </form>
+        <% } %>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+
+<%- include('footer') %>

@@ -1,0 +1,18 @@
+<%- include('layout') %>
+
+<h1 class="text-xl font-bold mb-4">Chatbot AI</h1>
+
+<form method="POST" class="flex gap-2 mb-4">
+  <input name="message" class="border w-full px-2 py-1" placeholder="Tanya AI...">
+  <button class="bg-blue-600 text-white px-4 rounded">
+    Kirim
+  </button>
+</form>
+
+<% if (reply) { %>
+  <div class="bg-white p-4 shadow rounded">
+    <%= reply %>
+  </div>
+<% } %>
+
+<%- include('footer') %>

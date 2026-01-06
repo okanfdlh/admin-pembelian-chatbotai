@@ -1,0 +1,31 @@
+<%- include('layout') %>
+
+<h1 class="text-xl font-bold mb-4">Daftar Produk</h1>
+
+<table class="w-full bg-white shadow rounded">
+  <tr class="bg-gray-200">
+    <th class="p-2">Nama</th>
+    <th>Harga</th>
+    <th>Stock</th>
+    <th>Aksi</th>
+  </tr>
+
+  <% products.forEach(p => { %>
+    <tr class="border-t">
+      <td class="p-2"><%= p.name %></td>
+      <td>Rp <%= p.price %></td>
+      <td><%= p.stock.quantity %></td>
+      <td>
+        <form action="/purchases" method="POST" class="flex gap-2">
+          <input type="hidden" name="productId" value="<%= p.id %>">
+          <input type="number" name="quantity" min="1" class="border px-2 w-20">
+          <button class="bg-green-600 text-white px-3 rounded">
+            Beli
+          </button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+
+<%- include('footer') %>
